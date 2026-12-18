@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用戶動態主管報表（2026/12/18）</title>
+<meta name="claude:search" content="自來水服務所「用戶動態」月報的主管檢視頁：資料存在頁面中，用下拉選單切換服務所、期間與分析項目；負責人可上傳每月 Excel 更新。分析包含：帳目勾稽、成長來源拆解、每萬戶比率、管制圖異常偵測、停用與停水處分池周轉、兩月合計空房率與用戶數預測。版面像央行統計公報，白底深青色，搭配折線與長條圖。也可稱為月報分析儀表板或用戶異動分析器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b636b,#93a2a5);--rule:light-dark(#d9dde0,#26373a);--teal:light-dark(#0b5d63,#4fb3ba);--teal2:light-dark(#9cc7ca,#2a6a70);--alert:light-dark(#b23a1e,#f08a6c);--soft:light-dark(#f3f6f6,#132022)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+h3{font-size:17px;margin:22px 0 8px}.heat td{text-align:center}h1,h2{font-family:"Libre Caslon Text","Noto Serif TC",serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--teal);color:#fff;padding:36px 0 30px}
+header p{max-width:68ch;margin:10px 0 0;opacity:.9}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav .wrap{padding-block:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}summary{cursor:pointer;font-family:"Libre Caslon Text","Noto Serif TC",serif;font-size:22px;min-height:44px;display:flex;align-items:center}.hide{display:none}body:not(.admin) .adm{display:none}
+nav{position:sticky;top:0;z-index:5}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 18px}
+#drop{display:block;border:2px dashed var(--teal2);border-radius:10px;padding:26px;text-align:center;background:var(--soft);cursor:pointer}
+#drop.over{border-color:var(--teal)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:20px}
+.kpi{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-family:"Libre Caslon Text",serif;font-size:34px;font-weight:400;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi i{font-style:normal;font-size:14px;color:var(--teal)}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+.ok{color:var(--teal)}.bad{color:var(--alert);font-weight:600}
+.flag{background:light-dark(#fbe7e1,#3a1f18)}
+.note{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.bridge div{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.bridge .bar{height:22px;position:relative}
+.bridge .bar i{position:absolute;top:0;bottom:0;background:var(--teal)}
+.bridge .neg i{background:var(--alert)}.bridge .tot i{background:var(--ink)}
+.bridge em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:20px;background:var(--soft);border-radius:8px;color:var(--mute)}
+.msg{font-size:14px;margin-top:10px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>用戶動態月報分析工具</h1>
+<p>單機版：在頁尾「資料管理」匯入月報與半年報，資料只存在這台電腦的瀏覽器，不會上傳。整理好後可匯出主管檢視的網頁檔。</p>
+</div></header>
+<nav><div class="wrap ctl">
+<label>服務所<select id="unit"></select></label>
+<label>起<select id="from"></select></label>
+<label>迄<select id="to"></select></label>
+<label>檢視<select id="view">
+<option value="all">全部分析</option><option value="overview">總覽</option><option value="years">年度比較</option><option value="bridge">成長來源拆解</option><option value="control">異常偵測</option><option value="vacancy">空房趨勢</option><option value="forecast">用戶數預測</option><option value="half">用水種別與口徑（半年報）</option><option value="data">資料表</option>
+</select></label>
+<span class="note" id="src">資料載入中…</span>
+</div></nav>
+
+
+
+<section id="overview"><div class="wrap">
+<h2 id="ovTitle">總覽</h2>
+<p class="lead" id="ovLead"></p>
+<div class="kpis" id="kpis"></div>
+<div style="margin-top:24px"><div class="legend"><span><i style="background:var(--teal)"></i>月底用戶數</span><span><i style="background:var(--teal2);height:10px"></i>當月淨增減（右軸）</span><span><i style="background:var(--alert);height:10px"></i>事件月</span></div><svg id="chUsers" height="300"></svg></div>
+</div></section>
+
+<section id="years"><div class="wrap">
+<h2>年度比較</h2>
+<p class="note" style="margin-top:0">此區使用該服務所全部月份，不受上方起迄月份影響。</p>
+<div class="row" style="margin:6px 0 8px"><label for="ymet">逐月比較指標</label><select id="ymet"></select></div>
+<div class="legend" id="yLeg"></div><svg id="chYr" height="300"></svg>
+<div id="yBody"></div>
+</div></section>
+
+<section id="bridge"><div class="wrap grid2">
+<div><h2>成長來源拆解</h2><p class="lead" id="brLead">期初到期末的用戶數，由哪些項目推動。</p><div class="bridge" id="br"></div></div>
+<div><h2>事件與常態</h2><p class="lead">在下方資料表勾選「事件月」（例如大型建案交屋、批次清查），這些月份會排除於常態基準、管制界限與預測趨勢之外。</p><div id="base"></div></div>
+</div></section>
+
+<section id="control"><div class="wrap">
+<h2>異常偵測：Laney p′ 管制圖</h2>
+<p class="lead">以每月用戶數為分母，計算比率的管制界限。Laney p′ 會依實際月對月波動放寬界限，適合這種常受批次作業影響的資料。超出界限的月份以紅點標示，值得追查原因。至少需要 3 個月。</p>
+<div class="row"><label for="metric">指標</label><select id="metric"><option value="start">啟用率（每萬戶）</option><option value="resume">復用率（每萬戶）</option><option value="stop">停用率（每萬戶）</option><option value="susp">停水處分率（每萬戶）</option><option value="abolish">廢止率（每萬戶）</option><option value="loss">毛流失（停用＋停處＋廢止）率（每萬戶）</option></select></div>
+<svg id="chCtl" height="280"></svg>
+<div class="note" id="ctlNote"></div>
+</div></section>
+
+<section id="pools" class="hide"><div class="wrap">
+<h2>停用與停水處分池周轉</h2>
+<p class="lead">「至本月止」是池子存量，當月復用與撤銷水籍是流出。復用率＝當月復用 ÷ 存量；推估停留月數＝存量 ÷ 當月流出。存量欄位若是依其他報表填入，與前後月份接不起來時只做標註，不視為錯誤。</p>
+<div class="scroll"><table id="tPools"></table></div>
+</div></section>
+
+<section id="vacancy"><div class="wrap grid2">
+<div><h2>空房趨勢</h2><p class="lead">空房依當月計費戶統計。一般用戶分奇數月、偶數月兩組計費（每月計費的大用戶空房極少），所以實際空房數取「本月＋上月」合計，空房率＝合計 ÷ 本月底用戶數。單月空房只能和兩個月前的同一組比較。</p>
+<div class="legend"><span><i style="background:var(--teal)"></i>兩月合計空房率（左軸）</span><span><i style="background:var(--teal2);height:10px"></i>啟用戶數（右軸）</span></div>
+<svg id="chVac" height="260"></svg></div>
+<div><h2>入住遞延</h2><div id="lag"></div></div>
+</div></section>
+
+<section id="forecast"><div class="wrap">
+<h2>用戶數預測</h2>
+<p class="lead">以非事件月的淨增減建立常態趨勢，往後推 12 個月，陰影為約 95% 區間。已知的新建案請另行加上。至少需要 6 個月才會顯示。</p>
+<svg id="chFc" height="280"></svg>
+<div class="note" id="fcNote"></div>
+</div></section>
+
+<section id="half"><div class="wrap">
+<h2>用水種別與口徑結構（半年報）</h2>
+<div class="row" style="margin:0 0 14px"><label for="hp">期別</label><select id="hp"></select></div>
+<div id="hBody"></div>
+</div></section>
+
+<section id="data"><div class="wrap">
+<h2>資料表</h2>
+<p class="lead adm">勾稽：上月底 + 移入 + 啟用 + 復用 − 停用 − 停水處分 − 廢止 − 撥出 是否等於本月底；銜接：本月「上月底」是否等於前一月「本月底」。</p>
+<div class="scroll"><table id="tData"></table></div>
+<div class="row"><button class="ghost" id="copy" type="button">複製資料表（CSV，可貼到 Excel）</button><span class="msg" id="copyMsg"></span></div>
+<p class="note" id="season"></p>
+</div></section>
+
+<section id="load"><div class="wrap"><details id="manage"><summary>資料管理：上傳每月月報（負責人使用）</summary>
+<p class="lead">月報（20420-03-01-3）與半年報（20420-03-02-3）都可以直接拖進來，網頁會自動辨認。可一次選多個檔案；同一服務所同一月份重複上傳會以新檔取代。上傳後資料存在本頁，所有能開啟本頁的人都會看到。只有本頁擁有者與編輯者能上傳或清除。</p>
+<label id="drop" for="file"><b>點這裡選擇檔案，或把 .xlsx 拖進來</b><br><span class="note">支援 .xlsx / .xls，可多選</span></label>
+<input id="file" type="file" accept=".xlsx,.xls" multiple="" hidden="">
+<div class="row"><button class="ghost" id="clear" type="button">清除目前服務所的全部資料</button></div>
+<h3>管理者檢查</h3><label class="row" style="margin-top:0"><input type="checkbox" id="admin"> 顯示勾稽、存量銜接與事件月標記（只在這台電腦的瀏覽器生效；主管開啟時與匯出檔都不會顯示）</label>
+<h3>匯出主管版網頁</h3><p class="note">產生一個單一 HTML 檔，資料已內嵌、下拉選單可用，不含上傳功能。主管不需登入，直接用瀏覽器開啟即可，也可用電子郵件寄送。內容是匯出當下的資料，之後月份更新需重新匯出。</p><div class="row"><button id="export" type="button">匯出主管版 HTML</button><button class="ghost hide" id="exportCopy" type="button">改為複製 HTML 原始碼</button></div><div class="msg" id="exMsg"></div>
+<div class="msg" id="msg"></div>
+</details></div></section>
+<footer class="wrap" style="padding:24px 20px;font-size:13px;color:var(--mute)">月份從表內「中華民國○年○月」讀取，讀不到時改用檔名中的年月（例如 11510）。</footer>
+
+
+<script data-own="1">window.__UDYN_DATA__={"rows":[{"unit":"麻豆服務所","prev":44771,"movein":0,"start":169,"resume":9,"resumeStop":3,"resumeSusp":6,"stop":7,"stopRevoke":4,"stopPool":140,"susp":5,"suspRevoke":1,"suspPool":30,"abolish":6,"moveout":0,"end":44931,"nowater":0,"vacant":1860,"y":113,"m":1,"key":11301},{"unit":"麻豆服務所","prev":44931,"movein":0,"start":40,"resume":2,"resumeStop":2,"resumeSusp":0,"stop":3,"stopRevoke":1,"stopPool":140,"susp":0,"suspRevoke":0,"suspPool":30,"abolish":3,"moveout":0,"end":44967,"nowater":0,"vacant":2159,"y":113,"m":2,"key":11302},{"unit":"麻豆服務所","prev":44967,"movein":0,"start":151,"resume":5,"resumeStop":4,"resumeSusp":1,"stop":8,"stopRevoke":1,"stopPool":143,"susp":4,"suspRevoke":0,"suspPool":33,"abolish":7,"moveout":0,"end":45104,"nowater":0,"vacant":1874,"y":113,"m":3,"key":11303},{"unit":"麻豆服務所","prev":45104,"movein":0,"start":102,"resume":10,"resumeStop":5,"resumeSusp":5,"stop":10,"stopRevoke":5,"stopPool":143,"susp":5,"suspRevoke":0,"suspPool":33,"abolish":2,"moveout":0,"end":45199,"nowater":0,"vacant":1912,"y":113,"m":4,"key":11304},{"unit":"麻豆服務所","prev":45199,"movein":0,"start":13,"resume":4,"resumeStop":4,"resumeSusp":0,"stop":8,"stopRevoke":5,"stopPool":142,"susp":0,"suspRevoke":1,"suspPool":32,"abolish":6,"moveout":0,"end":45202,"nowater":0,"vacant":1831,"y":113,"m":5,"key":11305},{"unit":"麻豆服務所","prev":45202,"movein":0,"start":100,"resume":5,"resumeStop":1,"resumeSusp":4,"stop":5,"stopRevoke":3,"stopPool":143,"susp":4,"suspRevoke":0,"suspPool":32,"abolish":7,"moveout":0,"end":45291,"nowater":0,"vacant":2067,"y":113,"m":6,"key":11306},{"unit":"麻豆服務所","prev":45291,"movein":0,"start":56,"resume":9,"resumeStop":7,"resumeSusp":2,"stop":16,"stopRevoke":1,"stopPool":151,"susp":4,"suspRevoke":2,"suspPool":32,"abolish":5,"moveout":0,"end":45331,"nowater":0,"vacant":2028,"y":113,"m":7,"key":11307},{"unit":"麻豆服務所","prev":45331,"movein":0,"start":35,"resume":5,"resumeStop":2,"resumeSusp":3,"stop":4,"stopRevoke":1,"stopPool":152,"susp":1,"suspRevoke":0,"suspPool":30,"abolish":5,"moveout":0,"end":45361,"nowater":0,"vacant":2172,"y":113,"m":8,"key":11308},{"unit":"麻豆服務所","prev":45361,"movein":0,"start":117,"resume":8,"resumeStop":8,"resumeSusp":0,"stop":9,"stopRevoke":1,"stopPool":152,"susp":8,"suspRevoke":0,"suspPool":38,"abolish":4,"moveout":0,"end":45465,"nowater":0,"vacant":2113,"y":113,"m":9,"key":11309},{"unit":"麻豆服務所","prev":45465,"movein":0,"start":87,"resume":4,"resumeStop":2,"resumeSusp":2,"stop":7,"stopRevoke":4,"stopPool":153,"susp":11,"suspRevoke":0,"suspPool":47,"abolish":0,"moveout":0,"end":45538,"nowater":0,"vacant":2256,"y":113,"m":10,"key":11310},{"unit":"麻豆服務所","prev":45538,"movein":0,"start":25,"resume":9,"resumeStop":4,"resumeSusp":5,"stop":6,"stopRevoke":4,"stopPool":151,"susp":3,"suspRevoke":0,"suspPool":45,"abolish":5,"moveout":0,"end":45558,"nowater":0,"vacant":2211,"y":113,"m":11,"key":11311},{"unit":"麻豆服務所","prev":45558,"movein":0,"start":77,"resume":8,"resumeStop":6,"resumeSusp":2,"stop":9,"stopRevoke":2,"stopPool":152,"susp":6,"suspRevoke":1,"suspPool":48,"abolish":2,"moveout":0,"end":45626,"nowater":0,"vacant":2279,"y":113,"m":12,"key":11312},{"unit":"麻豆服務所","prev":45626,"movein":0,"start":140,"resume":3,"resumeStop":2,"resumeSusp":1,"stop":5,"stopRevoke":5,"stopPool":150,"susp":3,"suspRevoke":4,"suspPool":46,"abolish":3,"moveout":0,"end":45758,"nowater":0,"vacant":2157,"y":114,"m":1,"key":11401},{"unit":"麻豆服務所","prev":45758,"movein":0,"start":11,"resume":7,"resumeStop":6,"resumeSusp":1,"stop":7,"stopRevoke":4,"stopPool":147,"susp":5,"suspRevoke":1,"suspPool":49,"abolish":4,"moveout":0,"end":45760,"nowater":0,"vacant":2398,"y":114,"m":2,"key":11402},{"unit":"麻豆服務所","prev":45760,"movein":0,"start":66,"resume":6,"resumeStop":2,"resumeSusp":4,"stop":6,"stopRevoke":6,"stopPool":145,"susp":5,"suspRevoke":1,"suspPool":49,"abolish":4,"moveout":0,"end":45817,"nowater":0,"vacant":2059,"y":114,"m":3,"key":11403},{"unit":"麻豆服務所","prev":45817,"movein":0,"start":49,"resume":11,"resumeStop":6,"resumeSusp":5,"stop":8,"stopRevoke":3,"stopPool":144,"susp":5,"suspRevoke":3,"suspPool":46,"abolish":3,"moveout":0,"end":45861,"nowater":0,"vacant":2073,"y":114,"m":4,"key":11404},{"unit":"麻豆服務所","prev":45861,"movein":0,"start":235,"resume":10,"resumeStop":5,"resumeSusp":5,"stop":6,"stopRevoke":5,"stopPool":140,"susp":1,"suspRevoke":0,"suspPool":42,"abolish":1,"moveout":0,"end":46098,"nowater":0,"vacant":2068,"y":114,"m":5,"key":11405},{"unit":"麻豆服務所","prev":46098,"movein":0,"start":45,"resume":6,"resumeStop":5,"resumeSusp":1,"stop":7,"stopRevoke":1,"stopPool":141,"susp":7,"suspRevoke":1,"suspPool":47,"abolish":7,"moveout":0,"end":46128,"nowater":0,"vacant":2107,"y":114,"m":6,"key":11406},{"unit":"麻豆服務所","prev":46128,"movein":0,"start":43,"resume":10,"resumeStop":7,"resumeSusp":3,"stop":13,"stopRevoke":3,"stopPool":144,"susp":3,"suspRevoke":3,"suspPool":44,"abolish":5,"moveout":0,"end":46160,"nowater":0,"vacant":2042,"y":114,"m":7,"key":11407},{"unit":"麻豆服務所","prev":46160,"movein":0,"start":71,"resume":9,"resumeStop":8,"resumeSusp":1,"stop":7,"stopRevoke":0,"stopPool":143,"susp":7,"suspRevoke":1,"suspPool":49,"abolish":9,"moveout":0,"end":46217,"nowater":0,"vacant":2184,"y":114,"m":8,"key":11408},{"unit":"麻豆服務所","prev":46217,"movein":0,"start":25,"resume":6,"resumeStop":5,"resumeSusp":1,"stop":10,"stopRevoke":3,"stopPool":145,"susp":4,"suspRevoke":2,"suspPool":50,"abolish":6,"moveout":0,"end":46228,"nowater":0,"vacant":2231,"y":114,"m":9,"key":11409},{"unit":"麻豆服務所","prev":46228,"movein":0,"start":98,"resume":8,"resumeStop":5,"resumeSusp":3,"stop":9,"stopRevoke":5,"stopPool":144,"susp":5,"suspRevoke":2,"suspPool":50,"abolish":6,"moveout":0,"end":46314,"nowater":0,"vacant":2277,"y":114,"m":10,"key":11410},{"unit":"麻豆服務所","prev":46314,"movein":0,"start":37,"resume":3,"resumeStop":2,"resumeSusp":1,"stop":6,"stopRevoke":1,"stopPool":147,"susp":1,"suspRevoke":0,"suspPool":50,"abolish":7,"moveout":0,"end":46340,"nowater":0,"vacant":2217,"y":114,"m":11,"key":11411},{"unit":"麻豆服務所","prev":46340,"movein":0,"start":87,"resume":7,"resumeStop":3,"resumeSusp":4,"stop":12,"stopRevoke":0,"stopPool":156,"susp":8,"suspRevoke":0,"suspPool":54,"abolish":12,"moveout":0,"end":46402,"nowater":0,"vacant":2120,"y":114,"m":12,"key":11412},{"unit":"麻豆服務所","prev":46402,"movein":0,"start":25,"resume":9,"resumeStop":4,"resumeSusp":5,"stop":6,"stopRevoke":1,"stopPool":157,"susp":11,"suspRevoke":1,"suspPool":59,"abolish":3,"moveout":0,"end":46416,"nowater":0,"vacant":2176,"y":115,"m":1,"key":11501},{"unit":"麻豆服務所","prev":46416,"movein":0,"start":38,"resume":3,"resumeStop":2,"resumeSusp":1,"stop":4,"stopRevoke":1,"stopPool":158,"susp":7,"suspRevoke":1,"suspPool":64,"abolish":7,"moveout":0,"end":46439,"nowater":0,"vacant":2375,"y":115,"m":2,"key":11502},{"unit":"麻豆服務所","prev":46439,"movein":0,"start":58,"resume":7,"resumeStop":4,"resumeSusp":3,"stop":12,"stopRevoke":1,"stopPool":165,"susp":55,"suspRevoke":0,"suspPool":116,"abolish":4,"moveout":0,"end":46433,"nowater":0,"vacant":2341,"y":115,"m":3,"key":11503},{"unit":"麻豆服務所","prev":46433,"movein":0,"start":86,"resume":10,"resumeStop":5,"resumeSusp":5,"stop":5,"stopRevoke":4,"stopPool":161,"susp":3,"suspRevoke":0,"suspPool":114,"abolish":6,"moveout":0,"end":46515,"nowater":0,"vacant":2174,"y":115,"m":4,"key":11504},{"unit":"麻豆服務所","prev":46515,"movein":0,"start":14,"resume":8,"resumeStop":5,"resumeSusp":3,"stop":6,"stopRevoke":4,"stopPool":158,"susp":3,"suspRevoke":0,"suspPool":114,"abolish":3,"moveout":0,"end":46525,"nowater":0,"vacant":2112,"y":115,"m":5,"key":11505},{"unit":"麻豆服務所","prev":46525,"movein":0,"start":7,"resume":3,"resumeStop":2,"resumeSusp":1,"stop":8,"stopRevoke":2,"stopPool":162,"susp":1,"suspRevoke":0,"suspPool":114,"abolish":3,"moveout":0,"end":46523,"nowater":0,"vacant":2279,"y":115,"m":6,"key":11506},{"unit":"麻豆服務所","prev":46523,"movein":0,"start":28,"resume":9,"resumeStop":8,"resumeSusp":1,"stop":12,"stopRevoke":3,"stopPool":163,"susp":7,"suspRevoke":1,"suspPool":119,"abolish":4,"moveout":0,"end":46537,"nowater":0,"vacant":2330,"y":115,"m":7,"key":11507},{"unit":"麻豆服務所","prev":46537,"movein":0,"start":36,"resume":3,"resumeStop":2,"resumeSusp":1,"stop":5,"stopRevoke":7,"stopPool":159,"susp":3,"suspRevoke":0,"suspPool":121,"abolish":1,"moveout":0,"end":46567,"nowater":0,"vacant":2416,"y":115,"m":8,"key":11508},{"unit":"麻豆服務所","prev":46567,"movein":0,"start":4,"resume":10,"resumeStop":6,"resumeSusp":4,"stop":59,"stopRevoke":2,"stopPool":210,"susp":7,"suspRevoke":1,"suspPool":123,"abolish":4,"moveout":0,"end":46511,"nowater":0,"vacant":2546,"y":115,"m":9,"key":11509},{"unit":"麻豆服務所","prev":46511,"movein":0,"start":69,"resume":2,"resumeStop":2,"resumeSusp":0,"stop":3,"stopRevoke":1,"stopPool":210,"susp":2,"suspRevoke":5,"suspPool":120,"abolish":4,"moveout":0,"end":46573,"nowater":0,"vacant":2638,"y":115,"m":10,"key":11510},{"unit":"麻豆服務所","prev":46573,"movein":0,"start":19,"resume":5,"resumeStop":4,"resumeSusp":1,"stop":6,"stopRevoke":2,"stopPool":210,"susp":1,"suspRevoke":1,"suspPool":119,"abolish":5,"moveout":0,"end":46585,"nowater":0,"vacant":2451,"y":115,"m":11,"key":11511}],"events":{},"halves":[{"unit":"麻豆服務所","key":11306,"y":113,"h":1,"rows":[{"cal":"總計","v":[45291,43371,41646,333,1392,297,0,1623,104,0,29,1490]},{"cal":"13","v":[13615,13565,13153,89,323,9,0,41,12,0,0,29]},{"cal":"20","v":[28177,26684,25582,117,985,63,0,1430,43,0,0,1387]},{"cal":"25","v":[3154,2978,2818,76,84,83,0,93,27,0,7,59]},{"cal":"40","v":[243,108,69,39,0,91,0,44,14,0,19,11]},{"cal":"50","v":[44,24,21,3,0,14,0,6,2,0,1,3]},{"cal":"75","v":[35,5,1,4,0,25,0,5,2,0,2,1]},{"cal":"100","v":[16,6,1,5,0,7,0,3,3,0,0,0]},{"cal":"150","v":[4,1,1,0,0,2,0,1,1,0,0,0]},{"cal":"200","v":[3,0,0,0,0,3,0,0,0,0,0,0]}]},{"unit":"麻豆服務所","key":11312,"y":113,"h":2,"rows":[{"cal":"總計","v":[45626,43653,41949,332,1372,297,0,1676,103,0,29,1544]},{"cal":"13","v":[13571,13514,13106,89,319,9,0,48,12,0,0,36]},{"cal":"20","v":[28542,27007,25921,116,970,63,0,1472,43,0,0,1429]},{"cal":"25","v":[3165,2984,2825,76,83,83,0,98,27,0,7,64]},{"cal":"40","v":[244,111,72,39,0,91,0,42,13,0,19,10]},{"cal":"50","v":[44,24,21,3,0,14,0,6,2,0,1,3]},{"cal":"75","v":[37,6,2,4,0,25,0,6,2,0,2,2]},{"cal":"100","v":[16,6,1,5,0,7,0,3,3,0,0,0]},{"cal":"150","v":[4,1,1,0,0,2,0,1,1,0,0,0]},{"cal":"200","v":[3,0,0,0,0,3,0,0,0,0,0,0]}]},{"unit":"麻豆服務所","key":11406,"y":114,"h":1,"rows":[{"cal":"總計","v":[46128,44251,42549,331,1371,296,0,1581,101,0,29,1451]},{"cal":"13","v":[13541,13477,13070,87,320,9,0,55,12,0,0,43]},{"cal":"20","v":[29054,27620,26537,116,967,62,0,1372,41,0,0,1331]},{"cal":"25","v":[3178,3004,2844,76,84,83,0,91,27,0,7,57]},{"cal":"40","v":[249,111,72,39,0,91,0,47,13,0,19,15]},{"cal":"50","v":[46,25,22,3,0,14,0,7,2,0,1,4]},{"cal":"75","v":[37,7,2,5,0,25,0,5,2,0,2,1]},{"cal":"100","v":[16,6,1,5,0,7,0,3,3,0,0,0]},{"cal":"150","v":[4,1,1,0,0,2,0,1,1,0,0,0]},{"cal":"200","v":[3,0,0,0,0,3,0,0,0,0,0,0]}]},{"unit":"麻豆服務所","key":11412,"y":114,"h":2,"rows":[{"cal":"總計","v":[46402,44332,42646,330,1356,295,0,1775,101,0,29,1645]},{"cal":"13","v":[13471,13374,12980,86,308,9,0,88,12,0,0,76]},{"cal":"20","v":[29390,27814,26731,116,967,62,0,1514,41,0,0,1473]},{"cal":"25","v":[3183,2990,2833,76,81,82,0,111,27,0,7,77]},{"cal":"40","v":[249,114,75,39,0,90,0,45,13,0,19,13]},{"cal":"50","v":[48,27,24,3,0,14,0,7,2,0,1,4]},{"cal":"75","v":[36,6,1,5,0,25,0,5,2,0,2,1]},{"cal":"100","v":[18,6,1,5,0,8,0,4,3,0,0,1]},{"cal":"150","v":[4,1,1,0,0,2,0,1,1,0,0,0]},{"cal":"200","v":[3,0,0,0,0,3,0,0,0,0,0,0]}]},{"unit":"麻豆服務所","key":11506,"y":115,"h":1,"rows":[{"cal":"總計","v":[46523,44393,42698,325,1370,296,0,1834,101,0,28,1705]},{"cal":"13","v":[13389,13269,12882,81,306,9,0,111,12,0,0,99]},{"cal":"20","v":[29590,27979,26884,117,978,61,0,1550,41,0,0,1509]},{"cal":"25","v":[3182,2989,2828,75,86,82,0,111,27,0,7,77]},{"cal":"40","v":[252,115,76,39,0,91,0,46,13,0,18,15]},{"cal":"50","v":[49,26,23,3,0,15,0,8,2,0,1,5]},{"cal":"75","v":[37,8,3,5,0,25,0,4,2,0,2,0]},{"cal":"100","v":[17,6,1,5,0,8,0,3,3,0,0,0]},{"cal":"150","v":[4,1,1,0,0,2,0,1,1,0,0,0]},{"cal":"200","v":[3,0,0,0,0,3,0,0,0,0,0,0]}]}],"at":"2026/12/18","unit":"麻豆服務所"};</script><script data-own="1">
+/*CORE*/
+const COLS=['unit','prev','movein','start','resume','resumeStop','resumeSusp','stop','stopRevoke','stopPool','susp','suspRevoke','suspPool','abolish','moveout','end','nowater','vacant'];
+const LABEL={vacTot:'空房兩月合計',prev:'上月底',movein:'移入',start:'啟用',resume:'復用',resumeStop:'復用(停用)',resumeSusp:'復用(停處)',stop:'停用',stopRevoke:'停用撤銷水籍',stopPool:'停用至本月止',susp:'停水處分',suspRevoke:'停處撤銷水籍',suspPool:'停處至本月止',abolish:'廢止',moveout:'撥出',end:'本月底',nowater:'無水',vacant:'空房(當月計費)'};
+const fw=s=>String(s??'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+const num=v=>{if(typeof v==='number')return v;const s=fw(v).replace(/[,\s]/g,'');return s===''||isNaN(+s)?null:+s};
+function findPeriod(aoa,fname){
+  for(const r of aoa)for(const c of r){const s=fw(c).replace(/\s/g,'');const m=s.match(/中華民國(\d{2,3})年(\d{1,2})月(?!\d)/);if(m&&!/日/.test(s.slice(m.index,m.index+m[0].length+3)))return {y:+m[1],m:+m[2]}}
+  const f=fw(fname).match(/(?:^|\D)(\d{3})(0[1-9]|1[0-2])(?:\D|$)/);if(f)return {y:+f[1],m:+f[2]};
+  return null}
+function parseSheet(aoa,fname){
+  const p=findPeriod(aoa,fname);const out=[];
+  for(const r of aoa){
+    const v=COLS.map((k,i)=>i?num(r[i]):String(r[0]??'').replace(/\s/g,''));
+    if(!v[0]||v[0]==='備註')continue;
+    if(v[1]==null||v[15]==null||v[3]==null)continue;
+    const o={};COLS.forEach((k,i)=>o[k]=i?(v[i]??0):v[i]);
+    if(!p)throw new Error('讀不到月份');
+    o.y=p.y;o.m=p.m;o.key=p.y*100+p.m;out.push(o)}
+  if(!out.length)throw new Error('找不到資料列（第一欄需為服務所名稱，第二欄為上月底用戶數）');
+  return out}
+const ym=k=>`${Math.floor(k/100)}/${String(k%100).padStart(2,'0')}`;
+const nextKey=k=>k%100===12?(Math.floor(k/100)+1)*100+1:k+1;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
+const gross=r=>({add:r.movein+r.start+r.resume,loss:r.stop+r.susp+r.abolish+r.moveout});
+function analyze(rows,events){
+  rows=[...rows].sort((a,b)=>a.key-b.key);
+  const res=rows.map((r,i)=>{const g=gross(r);const calc=r.prev+g.add-g.loss;const pr=rows[i-1];
+    const adj=pr&&nextKey(pr.key)===r.key;
+    const o={...r,net:r.end-r.prev,calc,balanced:calc===r.end,chain:adj?pr.end===r.prev:null,gap:pr&&!adj,
+      vacTot:adj?r.vacant+pr.vacant:null,event:!!events[r.key]};
+    o.vacRate=o.vacTot!=null&&r.end?o.vacTot/r.end:null;
+    const pp=rows[i-2];o.vacSame=adj&&pp&&nextKey(pp.key)===pr.key?r.vacant-pp.vacant:null;
+    if(adj){o.stopExp=pr.stopPool+r.stop-r.resumeStop-r.stopRevoke;o.suspExp=pr.suspPool+r.susp-r.resumeSusp-r.suspRevoke}
+    const so=r.resumeStop+r.stopRevoke,uo=r.resumeSusp+r.suspRevoke;
+    o.stopRes=r.stopPool?r.resumeStop/r.stopPool:null;o.suspRes=r.suspPool?r.resumeSusp/r.suspPool:null;
+    o.stopDwell=so?r.stopPool/so:null;o.suspDwell=uo?r.suspPool/uo:null;return o});
+  return res}
+function laney(xs,ns){
+  const P=xs.reduce((a,b)=>a+b,0)/ns.reduce((a,b)=>a+b,0);
+  const sig=ns.map(n=>Math.sqrt(P*(1-P)/n));const z=xs.map((x,i)=>sig[i]?(x/ns[i]-P)/sig[i]:0);
+  let mr=0;for(let i=1;i<z.length;i++)mr+=Math.abs(z[i]-z[i-1]);mr/=Math.max(1,z.length-1);
+  const sz=mr/1.128||1;
+  return {P,sz,ucl:sig.map(s=>P+3*s*sz),lcl:sig.map(s=>Math.max(0,P-3*s*sz))}}
+function pearson(a,b){const n=a.length;if(n<3)return null;const ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let s=0,sa=0,sb=0;for(let i=0;i<n;i++){s+=(a[i]-ma)*(b[i]-mb);sa+=(a[i]-ma)**2;sb+=(b[i]-mb)**2}return sa&&sb?s/Math.sqrt(sa*sb):null}
+function forecast(res,h){
+  const base=res.filter(r=>!r.event).map(r=>r.net);if(base.length<5)return null;
+  const mu=base.reduce((a,b)=>a+b,0)/base.length;const sd=Math.sqrt(base.reduce((a,b)=>a+(b-mu)**2,0)/(base.length-1));
+  const last=res[res.length-1];let k=last.key;const pts=[];
+  for(let i=1;i<=h;i++){k=nextKey(k);const m=last.end+mu*i;const w=1.96*sd*Math.sqrt(i*(1+1/base.length));pts.push({key:k,m,lo:m-w,hi:m+w})}
+  return {mu,sd,n:base.length,pts}}
+const HCOLS=['total','gen','normal','comm','mil','ind','ship','inst','gov','muni','pref','other'];
+const HLABEL={total:'總計',gen:'一般用水',normal:'普通',comm:'商業',mil:'軍眷',ind:'工業',ship:'船舶',inst:'機關及其他',gov:'機關',muni:'市政',pref:'優惠',other:'其他'};
+const LEAF=['normal','comm','mil','ind','ship','gov','muni','pref','other'];
+const normUnit=s=>String(s||'').replace(/\s/g,'').replace(/^.*管理處/,'');
+function isHalf(aoa){return aoa.some(r=>r.some(c=>/口徑別|用戶種類別|半年/.test(fw(c))))}
+function parseHalf(aoa,fname){
+  let key=null,unit='';
+  for(const r of aoa)for(let i=0;i<r.length;i++){const s=fw(r[i]).replace(/\s/g,'');
+    const m=s.match(/中華民國(\d{2,3})年(上|下)半年/);if(m&&!key)key=+m[1]*100+(m[2]==='上'?6:12);
+    if(/^編製單位/.test(s)&&!unit){for(let j=i+1;j<r.length;j++)if(String(r[j]??'').trim()){unit=normUnit(r[j]);break}}}
+  if(!key){const f=fw(fname).match(/(?:^|\D)(\d{3})(0[12])(?:\D|$)/);if(f)key=+f[1]*100+(f[2]==='01'?6:12)}
+  if(!unit){const f=fw(fname).match(/_([^_]*服務所)/);if(f)unit=normUnit(f[1])}
+  if(!key)throw new Error('讀不到半年期別');if(!unit)throw new Error('讀不到編製單位');
+  const rows=[];
+  for(const r of aoa){const lab=String(r[0]??'').replace(/\s/g,'');let cal=null;
+    if(lab==='總計')cal='總計';else{const m=fw(lab).match(/^(\d+)公厘$/);if(m)cal=m[1]}
+    if(!cal)continue;const v=HCOLS.map((k,i)=>num(r[i+1])??0);
+    if(cal==='總計'||v[0])rows.push({cal,v})}
+  if(!rows.find(r=>r.cal==='總計'))throw new Error('找不到「總計」列');
+  return {unit,key,y:Math.floor(key/100),h:key%100===6?1:2,rows}}
+const halfLabel=k=>`${Math.floor(k/100)}年${k%100===6?'上':'下'}半年底`;
+function halfCheck(H){const bad=[];for(const r of H.rows){const o={};HCOLS.forEach((k,i)=>o[k]=r.v[i]);
+    if(o.total!==o.gen+o.ind+o.ship+o.inst||o.gen!==o.normal+o.comm+o.mil||o.inst!==o.gov+o.muni+o.pref+o.other)bad.push(r.cal==='總計'?'總計':r.cal+'公厘')}
+  const T=H.rows.find(r=>r.cal==='總計').v;const cs=H.rows.filter(r=>r.cal!=='總計');
+  HCOLS.forEach((k,i)=>{if(cs.reduce((a,r)=>a+r.v[i],0)!==T[i])bad.push(HLABEL[k]+'欄')});return bad}
+/*ENDCORE*/
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('zh-TW');
+const f1=n=>n==null||!isFinite(n)?'—':n.toFixed(1);
+const pct=(n,d=2)=>n==null||!isFinite(n)?'—':(n*100).toFixed(d)+'%';
+const sgn=n=>(n>0?'+':'')+f0(n);
+const SAMPLE=[{unit:'麻豆服務所',prev:46511,movein:0,start:69,resume:2,resumeStop:2,resumeSusp:0,stop:3,stopRevoke:1,stopPool:210,susp:2,suspRevoke:5,suspPool:120,abolish:4,moveout:0,end:46573,nowater:0,vacant:2638,y:115,m:10,key:11510}];
+let S={ymet:'net',unit:'',metric:'stop',view:'all',from:0,to:0,hk:0,admin:false};const AD=()=>S.admin&&D.mode!=='static';
+const D={rows:[],events:{},halves:[],mode:'wait'};let db=null;
+const hex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const did=(u,k)=>'u'+hex(u)+'_'+k;
+const save=()=>{try{localStorage.setItem('udyn-ui',JSON.stringify(S));if(D.mode==='local')localStorage.setItem('udyn-v1',JSON.stringify({rows:D.rows,events:D.events,halves:D.halves}))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const METRICS=[['start','啟用'],['resume','復用'],['stop','停用'],['susp','停水處分'],['abolish','廢止'],['loss','毛流失（停用＋停處＋廢止）']];
+$('metric').innerHTML=METRICS.map(([k,l])=>`<option value="${k}">${l}率（每萬戶）</option>`).join('');
+const okW=()=>D.mode!=='wait';
+async function putRows(list){
+  if(D.mode==='db'){for(const r of list){await db.doc('months/'+did(r.unit,r.key)).set(r)}}
+  else{for(const r of list){D.rows=D.rows.filter(x=>!(x.unit===r.unit&&x.key===r.key));D.rows.push(r)}save();render()}}
+async function putHalf(H){if(D.mode==='db')await db.doc('halves/'+did(H.unit,H.key)).set(H);else{D.halves=D.halves.filter(x=>!(x.unit===H.unit&&x.key===H.key));D.halves.push(H);save();render()}}
+async function setEvent(k,on){const id=did(S.unit,k);
+  if(D.mode==='db'){if(on)await db.doc('events/'+id).set({unit:S.unit,key:+k});else await db.doc('events/'+id).delete()}
+  else{if(on)D.events[id]=1;else delete D.events[id];save();render()}}
+async function readFiles(files){
+  const ok=[],bad=[];
+  if(typeof XLSX==='undefined'){$('msg').innerHTML='<span class="bad">Excel 讀取元件尚未載入，請稍候再試。</span>';return}
+  if(!okW()){$('msg').textContent='資料仍在載入，請稍候再上傳。';return}
+  for(const f of files){try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let got=[],half=[];
+      for(const n of wb.SheetNames){const aoa=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});try{if(isHalf(aoa)){const H=parseHalf(aoa,f.name);await putHalf(H);half.push(`${H.unit} ${halfLabel(H.key)}`)}else got=got.concat(parseSheet(aoa,f.name))}catch(e){if(wb.SheetNames.length===1)throw e}}
+      if(!got.length&&!half.length)throw new Error('找不到資料列');if(got.length)await putRows(got);ok.push(`${f.name}（${got.map(g=>g.unit+' '+ym(g.key)).concat(half).join('、')}）`)}
+    catch(e){bad.push(`${f.name}：${/permission|denied|forbidden|refus/i.test(String(e&&e.message))?'沒有寫入權限（只有擁有者與編輯者能上傳）':e.message}`)}}
+  $('msg').innerHTML=(ok.length?`<div class="ok">已存入 ${ok.length} 個檔案：${esc(ok.join('；'))}</div>`:'')+(bad.length?`<div class="bad">無法存入：${esc(bad.join('；'))}</div>`:'');
+  if(!S.unit&&D.rows.length)S.unit=D.rows[0].unit;save()}
+$('file').addEventListener('change',e=>{readFiles([...e.target.files]);e.target.value=''});
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>readFiles([...e.dataTransfer.files]));
+$('clear').onclick=async()=>{const b=$('clear');if(!b.dataset.arm){b.dataset.arm=1;b.textContent=`再按一次，確認清除 ${S.unit} 的全部月份`;return}
+  delete b.dataset.arm;b.textContent='清除目前服務所的全部資料';
+  try{if(D.mode==='db'){for(const r of D.rows.filter(r=>r.unit===S.unit)){await db.doc('months/'+did(r.unit,r.key)).delete();const id=did(r.unit,r.key);if(D.events[id])await db.doc('events/'+id).delete()}}
+    else{D.rows=D.rows.filter(r=>r.unit!==S.unit);save();render()}$('msg').textContent='已清除。'}catch(e){$('msg').innerHTML='<span class="bad">清除失敗：可能沒有編輯權限。</span>'}};
+$('unit').onchange=e=>{S.unit=e.target.value;S.from=S.to=0;save();render()};
+$('from').onchange=e=>{S.from=+e.target.value;if(S.to&&S.to<S.from)S.to=S.from;save();render()};
+$('to').onchange=e=>{S.to=+e.target.value;if(S.from&&S.from>S.to)S.from=S.to;save();render()};
+$('hp').onchange=e=>{S.hk=+e.target.value;save();render()};
+$('admin').onchange=e=>{S.admin=e.target.checked;save();render()};
+$('view').onchange=e=>{S.view=e.target.value;save();render()};
+$('metric').onchange=e=>{S.metric=e.target.value;save();drawCtl()};
+
+let R=[];
+function cur(){const ev={};for(const r of D.rows)if(r.unit===S.unit&&D.events[did(r.unit,r.key)])ev[r.key]=1;
+  const all=analyze(D.rows.filter(r=>r.unit===S.unit),ev);
+  return all.filter(r=>(!S.from||r.key>=S.from)&&(!S.to||r.key<=S.to))}
+
+function axisScale(lo,hi,a,b){if(lo===hi){lo-=1;hi+=1}return v=>b-(v-lo)/(hi-lo)*(b-a)}
+function nice(lo,hi,n=4){const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n||1)));const s=[1,2,5,10].map(m=>m*st).find(x=>(hi-lo)/x<=n)||st*10;const out=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)out.push(+v.toFixed(10));return out}
+function chartBase(svg){const W=svg.clientWidth||600,H=+svg.getAttribute('height');return {W,H,L:56,Rt:56,T:16,B:42}}
+function xAxis(c,keys){const n=keys.length;const room=Math.max(2,(c.W-c.L-c.Rt)/40);const step=[1,2,3,6,12].find(s=>n/s<=room)||12;let s='';
+  keys.forEach((k,i)=>{const m=k%100,x=xPos(n,i,c);
+    if(m===1&&i>0)s+=`<line x1="${x}" x2="${x}" y1="${c.T}" y2="${c.H-c.B+4}" stroke="var(--rule)"/>`;
+    if((m-1)%step===0||n<=12)s+=`<text x="${x}" y="${c.H-c.B+16}" text-anchor="middle">${m}月</text>`;
+    if(i===0||m===1)s+=`<text x="${x}" y="${c.H-4}" text-anchor="${i===0?'start':'middle'}" style="font-weight:600;fill:var(--ink)">${Math.floor(k/100)}年</text>`});
+  return s}
+function xPos(n,i,c){return c.L+(n===1?(c.W-c.L-c.Rt)/2:i*(c.W-c.L-c.Rt)/(n-1))}
+
+function drawUsers(){const svg=$('chUsers');if(!R.length){svg.innerHTML='';return}const c=chartBase(svg);const n=R.length;
+  const ys=R.map(r=>r.end).concat(R.map(r=>r.prev));const lo=Math.min(...ys),hi=Math.max(...ys);const pad=(hi-lo)*.1||10;
+  const y=axisScale(lo-pad,hi+pad,c.T,c.H-c.B);const nets=R.map(r=>r.net);const nm=Math.max(1,...nets.map(Math.abs));
+  const y2=axisScale(-nm*1.2,nm*1.2,c.T,c.H-c.B);const bw=Math.max(4,Math.min(36,(c.W-c.L-c.Rt)/n*.5));
+  let s=nice(lo-pad,hi+pad).map(v=>`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${c.L-6}" y="${y(v)+4}" text-anchor="end">${f0(v)}</text>`).join('');
+  s+=`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y2(0)}" y2="${y2(0)}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+  s+=R.map((r,i)=>{const x=xPos(n,i,c);return `<rect x="${x-bw/2}" width="${bw}" y="${Math.min(y2(0),y2(r.net))}" height="${Math.abs(y2(r.net)-y2(0))}" fill="${r.event?'var(--alert)':'var(--teal2)'}" opacity=".8"><title>${ym(r.key)} 淨增減 ${sgn(r.net)}</title></rect>${n<=18?`<text x="${x}" y="${(r.net>=0?y2(r.net)-4:y2(r.net)+13)}" text-anchor="middle">${sgn(r.net)}</text>`:''}`}).join('');
+  s+=`<polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${R.map((r,i)=>xPos(n,i,c)+','+y(r.end)).join(' ')}"/>`;
+  s+=xAxis(c,R.map(r=>r.key));
+  s+=R.map((r,i)=>`<circle cx="${xPos(n,i,c)}" cy="${y(r.end)}" r="4" fill="var(--teal)"><title>${ym(r.key)} ${f0(r.end)} 戶</title></circle>`).join('');
+  svg.innerHTML=s}
+
+function drawCtl(){const svg=$('chCtl');$('metric').value=S.metric;if(R.length<3){svg.innerHTML='';$('ctlNote').innerHTML='<div class="empty">需要至少 3 個月的資料。</div>';return}
+  const c=chartBase(svg);const n=R.length;const k=S.metric;const xv=r=>k==='loss'?r.stop+r.susp+r.abolish:r[k];
+  const use=R.map(r=>!r.event);const xs=R.filter((r,i)=>use[i]).map(xv),ns=R.filter((r,i)=>use[i]).map(r=>r.prev);
+  if(xs.length<3){svg.innerHTML='';$('ctlNote').textContent='排除事件月後不足 3 個月，無法計算界限。';return}
+  const L=laney(xs,ns);const sig=R.map(r=>Math.sqrt(L.P*(1-L.P)/r.prev));const ucl=sig.map(s=>L.P+3*s*L.sz),lcl=sig.map(s=>Math.max(0,L.P-3*s*L.sz));
+  const p=R.map(r=>xv(r)/r.prev*1e4);const U=ucl.map(v=>v*1e4),Lo=lcl.map(v=>v*1e4);
+  const hi=Math.max(...p,...U)*1.1,y=axisScale(0,hi||1,c.T,c.H-c.B);
+  let s=nice(0,hi||1).map(v=>`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${c.L-6}" y="${y(v)+4}" text-anchor="end">${f1(v)}</text>`).join('');
+  const line=(arr,st,dash)=>`<polyline fill="none" stroke="${st}" ${dash?'stroke-dasharray="5 4"':''} stroke-width="1.5" points="${arr.map((v,i)=>xPos(n,i,c)+','+y(v)).join(' ')}"/>`;
+  s+=line(U,'var(--mute)',1)+line(Lo,'var(--mute)',1)+line(R.map(()=>L.P*1e4),'var(--teal2)',0)+line(p,'var(--teal)',0);
+  const out=[];
+  s+=R.map((r,i)=>{const o=p[i]>U[i]||p[i]<Lo[i];if(o)out.push(`${ym(r.key)}（${f1(p[i])}，${p[i]>U[i]?'偏高':'偏低'}${r.event?'，已標為事件月':''}）`);const x=xPos(n,i,c);return `<circle cx="${x}" cy="${y(p[i])}" r="${o?6:4}" fill="${o?'var(--alert)':'var(--teal)'}"><title>${ym(r.key)} ${f1(p[i])} / 萬戶，界限 ${f1(Lo[i])}–${f1(U[i])}</title></circle>`}).join('');
+  s+=xAxis(c,R.map(r=>r.key));
+  s+=`<text x="${c.W-c.Rt+4}" y="${y(U[n-1])+4}">上限</text><text x="${c.W-c.Rt+4}" y="${y(L.P*1e4)+4}">平均</text>`;
+  svg.innerHTML=s;
+  $('ctlNote').innerHTML=`常態平均 ${f1(L.P*1e4)} 戶／萬戶；波動放大係數 σz = ${L.sz.toFixed(2)}${L.sz>2?'（遠大於 1，表示月對月波動多半來自批次或事件，而非隨機）':''}。`+(out.length?`<br><span class="bad">超出界限：${esc(out.join('、'))}</span>`:'<br>沒有月份超出界限。')}
+
+function drawVac(){const svg=$('chVac');const pts=R.map((r,i)=>({i,r})).filter(o=>o.r.vacRate!=null);
+  if(!pts.length){svg.innerHTML='';$('lag').innerHTML='<div class="empty">需要至少 2 個連續月份，才能把奇數月與偶數月的空房加總。</div>';return}
+  const c=chartBase(svg);const n=R.length;
+  const vr=pts.map(o=>o.r.vacRate*100);const lo=Math.min(...vr),hi=Math.max(...vr),pd=(hi-lo)*.2||.2;const y=axisScale(lo-pd,hi+pd,c.T,c.H-c.B);
+  const sm=Math.max(1,...R.map(r=>r.start));const y2=axisScale(0,sm*1.2,c.T,c.H-c.B);const bw=Math.max(4,Math.min(30,(c.W-c.L-c.Rt)/n*.45));
+  let s=nice(lo-pd,hi+pd).map(v=>`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${c.L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(2)}%</text>`).join('');
+  s+=R.map((r,i)=>{const x=xPos(n,i,c);return `<rect x="${x-bw/2}" width="${bw}" y="${y2(r.start)}" height="${y2(0)-y2(r.start)}" fill="var(--teal2)" opacity=".7"><title>${ym(r.key)} 啟用 ${r.start}</title></rect>`}).join('');
+  s+=`<polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${pts.map((o,j)=>xPos(n,o.i,c)+','+y(vr[j])).join(' ')}"/>`+pts.map((o,j)=>`<circle cx="${xPos(n,o.i,c)}" cy="${y(vr[j])}" r="4" fill="var(--teal)"><title>${ym(o.r.key)} 兩月合計空房 ${f0(o.r.vacTot)} 戶，${vr[j].toFixed(2)}%</title></circle>`).join('');
+  s+=xAxis(c,R.map(r=>r.key));
+  s+=nice(0,sm*1.2,3).map(v=>`<text x="${c.W-c.Rt+6}" y="${y2(v)+4}">${f0(v)}</text>`).join('');
+  svg.innerHTML=s;
+  const fp=pts[0].r,lp=pts[pts.length-1].r;
+  let h=`<p>兩月合計空房由 ${ym(fp.key)} 的 ${f0(fp.vacTot)} 戶變為 ${ym(lp.key)} 的 ${f0(lp.vacTot)} 戶（${sgn(lp.vacTot-fp.vacTot)}），空房率 ${pct(fp.vacRate)} → ${pct(lp.vacRate)}。</p>`;
+  const dv=[];R.forEach((r,i)=>{if(r.vacSame!=null)dv.push({i,v:r.vacSame})});
+  const rows=[0,1,2,3].map(l=>{const pr=dv.filter(d=>d.i-l>=0);if(pr.length<4)return null;const r=pearson(pr.map(d=>R[d.i-l].start),pr.map(d=>d.v));return `<tr><td>啟用後 ${l} 個月</td><td>${r==null?'—':r.toFixed(2)}</td></tr>`}).filter(Boolean);
+  h+=rows.length?`<p class="note">空房增減以「同一計費組」比較（本月對前兩個月）。下表為啟用戶數與之後第 N 個月空房增減的相關係數，越接近 1 表示新接水表越會先以空房出現。月份少時僅供參考。</p><table><tr><th>時間差</th><th>相關係數</th></tr>${rows.join('')}</table>`:'<p class="note">累積 6 個月以上會顯示啟用與空房增減的時間差相關。</p>';
+  $('lag').innerHTML=h}
+
+function drawFc(){const svg=$('chFc');const F=R.length>=6?forecast(R,12):null;
+  if(!F){svg.innerHTML='';$('fcNote').innerHTML=`<div class="empty">需要至少 6 個月（其中非事件月至少 5 個）才會產生預測；目前 ${R.length} 個月。</div>`;return}
+  const c=chartBase(svg);const all=R.map(r=>({key:r.key,v:r.end})).concat(F.pts.map(p=>({key:p.key,v:p.m})));const n=all.length;
+  const ys=R.map(r=>r.end).concat(F.pts.map(p=>p.lo),F.pts.map(p=>p.hi));const lo=Math.min(...ys),hi=Math.max(...ys),pd=(hi-lo)*.08||10;const y=axisScale(lo-pd,hi+pd,c.T,c.H-c.B);
+  let s=nice(lo-pd,hi+pd).map(v=>`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${c.L-6}" y="${y(v)+4}" text-anchor="end">${f0(v)}</text>`).join('');
+  const off=R.length;const xs=i=>xPos(n,i,c);
+  const band=[{i:off-1,lo:R[off-1].end,hi:R[off-1].end}].concat(F.pts.map((p,j)=>({i:off+j,lo:p.lo,hi:p.hi})));
+  s+=`<polygon fill="var(--teal2)" opacity=".35" points="${band.map(b=>xs(b.i)+','+y(b.hi)).join(' ')} ${band.reverse().map(b=>xs(b.i)+','+y(b.lo)).join(' ')}"/>`;
+  s+=`<polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${R.map((r,i)=>xs(i)+','+y(r.end)).join(' ')}"/>`;
+  s+=`<polyline fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 4" points="${[xs(off-1)+','+y(R[off-1].end)].concat(F.pts.map((p,j)=>xs(off+j)+','+y(p.m))).join(' ')}"/>`;
+  s+=xAxis(c,all.map(a=>a.key));
+  svg.innerHTML=s;const e=F.pts[11];
+  $('fcNote').innerHTML=`常態每月淨增 ${f1(F.mu)} 戶（標準差 ${f1(F.sd)}，依 ${F.n} 個非事件月）。推估 ${ym(e.key)} 底約 <b>${f0(e.m)}</b> 戶，95% 區間 ${f0(e.lo)}–${f0(e.hi)} 戶，未含已知新建案。`}
+
+function renderHalf(){
+  const hs=D.halves.filter(h=>h.unit===S.unit).sort((a,b)=>a.key-b.key);
+  if(!hs.length){$('hp').innerHTML='';$('hBody').innerHTML='<div class="empty">尚未有這個服務所的半年報。負責人可在頁尾「資料管理」上傳（表號 20420-03-02-3）。</div>';return}
+  if(!hs.find(h=>h.key===S.hk))S.hk=hs[hs.length-1].key;
+  $('hp').innerHTML=hs.map(h=>`<option value="${h.key}" ${h.key===S.hk?'selected':''}>${halfLabel(h.key)}</option>`).join('');
+  const H=hs.find(h=>h.key===S.hk);const P=hs.find(h=>h.key===(S.hk%100===6?(Math.floor(S.hk/100)-1)*100+12:S.hk-6));const Y=hs.find(h=>h.key===S.hk-100);
+  const tot=(X,ci)=>X?X.rows.find(r=>r.cal==='總計').v[ci]:null;const calv=(X,cal)=>{if(!X)return null;const r=X.rows.find(r=>r.cal===cal);return r?r.v[0]:0};
+  const T=H.rows.find(r=>r.cal==='總計').v;const N=T[0];
+  const dl=(a,b)=>a==null||b==null?'—':`${sgn(a-b)}（${b?pct((a-b)/b,1):'—'}）`;
+  const dTot=P?N-tot(P,0):null;
+  const typeRows=[['normal',1],['comm',1],['mil',1],['ind',0],['ship',0],['gov',1],['muni',1],['pref',1],['other',1]].map(([k])=>k).filter(k=>T[HCOLS.indexOf(k)]||(P&&tot(P,HCOLS.indexOf(k))));
+  const tType=`<table><thead><tr><th>用水種別</th><th>本期戶數</th><th>占比</th><th>較上期</th><th>占上期總增減</th><th>較去年同期</th></tr></thead><tbody>`+typeRows.map(k=>{const i=HCOLS.indexOf(k),v=T[i],pv=tot(P,i),yv=tot(Y,i);return `<tr><td>${HLABEL[k]}</td><td>${f0(v)}</td><td>${pct(v/N,1)}</td><td>${dl(v,pv)}</td><td>${dTot&&pv!=null?pct((v-pv)/dTot,0):'—'}</td><td>${dl(v,yv)}</td></tr>`}).join('')+`<tr><td><b>總計</b></td><td><b>${f0(N)}</b></td><td>100%</td><td>${dl(N,tot(P,0))}</td><td>${dTot?'100%':'—'}</td><td>${dl(N,tot(Y,0))}</td></tr></tbody></table>`;
+  const cals=H.rows.filter(r=>r.cal!=='總計').map(r=>r.cal);
+  const tCal=`<table><thead><tr><th>口徑</th><th>本期戶數</th><th>占比</th><th>較上期</th><th>較去年同期</th></tr></thead><tbody>`+cals.map(c=>{const v=calv(H,c);return `<tr><td>${c} 公厘</td><td>${f0(v)}</td><td>${pct(v/N,2)}</td><td>${dl(v,calv(P,c))}</td><td>${dl(v,calv(Y,c))}</td></tr>`}).join('')+'</tbody></table>';
+  const leaf=LEAF.filter(k=>T[HCOLS.indexOf(k)]);const mx=Math.max(1,...H.rows.filter(r=>r.cal!=='總計').flatMap(r=>leaf.map(k=>r.v[HCOLS.indexOf(k)])));
+  const tHeat=`<table class="heat"><thead><tr><th>口徑＼種別</th>${leaf.map(k=>`<th>${HLABEL[k]}</th>`).join('')}</tr></thead><tbody>`+H.rows.filter(r=>r.cal!=='總計').map(r=>`<tr><td>${r.cal} 公厘</td>${leaf.map(k=>{const v=r.v[HCOLS.indexOf(k)];const a=v?0.08+0.8*Math.log10(v+1)/Math.log10(mx+1):0;return `<td style="background:color-mix(in srgb,var(--teal) ${Math.round(a*100)}%,transparent);color:${a>.5?'#fff':'inherit'}">${v?f0(v):''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
+  const big=H.rows.filter(r=>r.cal!=='總計'&&+r.cal>=40);const bigN=big.reduce((a,r)=>a+r.v[0],0),bigInd=big.reduce((a,r)=>a+r.v[5],0),ind=T[5];
+  const bad=halfCheck(H);const m=D.rows.find(r=>r.unit===S.unit&&r.key===H.key);
+  const notes=[];
+  if(AD())notes.push(bad.length?`<span class="bad">勾稽不符：${esc(bad.join('、'))}</span>`:'各列、各欄加總皆勾稽正確。');
+  if(AD())notes.push(m?(m.end===N?`與 ${ym(H.key)} 月報本月底 ${f0(m.end)} 戶一致。`:`<span class="bad">與 ${ym(H.key)} 月報本月底 ${f0(m.end)} 戶相差 ${sgn(N-m.end)} 戶。</span>`):`尚無 ${ym(H.key)} 月報可對帳。`);
+  notes.push(`40 公厘以上大口徑 ${f0(bigN)} 戶，僅占 ${pct(bigN/N,2)}；其中工業用水 ${f0(bigInd)} 戶，占全部工業用戶 ${ind?pct(bigInd/ind,0):'—'}。大口徑用戶數少但用水量通常集中，適合列為重點客戶追蹤。`);
+  if(!P)notes.push('上傳前一期（半年前）的半年報後，會顯示各種別、各口徑的增減與對總增減的貢獻；上傳去年同期則顯示年增率。');
+  $('hBody').innerHTML=`<p class="lead">${halfLabel(H.key)}用戶 ${f0(N)} 戶${P?`，較上期 ${dl(N,tot(P,0))}`:''}${Y?`，較去年同期 ${dl(N,tot(Y,0))}`:''}。</p><ul class="note">${notes.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="grid2"><div><h3>用水種別</h3><div class="scroll">${tType}</div></div><div><h3>口徑</h3><div class="scroll">${tCal}</div></div></div>
+  <h3>口徑 × 用水種別</h3><p class="note">顏色越深戶數越多（對數刻度），用來看各種別集中在哪些口徑。</p><div class="scroll">${tHeat}</div>`}
+
+const YM=[['end','月底用戶數'],['net','當月淨增減'],['start','啟用'],['resume','復用'],['stop','停用'],['susp','停水處分'],['abolish','廢止'],['vacTot','空房（兩月合計）']];
+const YCOL=['var(--ink)','var(--alert)','var(--teal2)','#8a6d1f','var(--teal)'];
+function renderYears(){
+  const ev={};for(const r of D.rows)if(r.unit===S.unit&&D.events[did(r.unit,r.key)])ev[r.key]=1;
+  const all=analyze(D.rows.filter(r=>r.unit===S.unit),ev);const yrs=[...new Set(all.map(r=>r.y))].sort((a,b)=>a-b);
+  if(!yrs.length){$('yBody').innerHTML='<div class="empty">尚無資料。</div>';$('chYr').innerHTML='';$('yLeg').innerHTML='';return}
+  const col=y=>YCOL[(yrs.length-1-yrs.indexOf(y))%YCOL.length].replace('var(--ink)','var(--teal)');
+  const colr=y=>yrs.indexOf(y)===yrs.length-1?'var(--teal)':YCOL[(yrs.length-2-yrs.indexOf(y))%YCOL.length];
+  const sum=(rs,k)=>rs.reduce((a,r)=>a+r[k],0);
+  const rng=rs=>rs.length===12?'全年':`${rs[0].m}–${rs[rs.length-1].m} 月`;
+  const ann=yrs.map(y=>{const rs=all.filter(r=>r.y===y);const den=sum(rs,'prev');return {y,rs,first:rs[0].prev,last:rs[rs.length-1].end,net:rs[rs.length-1].end-rs[0].prev,den,s:Object.fromEntries(['start','resume','stop','susp','abolish'].map(k=>[k,sum(rs,k)]))}});
+  const per=(a,k)=>a.den?f1(a.s[k]/a.den*1e4):'—';
+  const tA=`<table><thead><tr><th>年度</th><th>涵蓋月份</th><th>期初</th><th>期末</th><th>淨增減</th><th>成長率</th><th>啟用</th><th>復用</th><th>停用</th><th>停水處分</th><th>廢止</th></tr></thead><tbody>`+ann.map(a=>`<tr><td>${a.y} 年</td><td>${rng(a.rs)}</td><td>${f0(a.first)}</td><td>${f0(a.last)}</td><td>${sgn(a.net)}</td><td>${pct(a.net/a.first)}</td>${['start','resume','stop','susp','abolish'].map(k=>`<td>${f0(a.s[k])}<br><span class="note">${per(a,k)}／萬戶月</span></td>`).join('')}</tr>`).join('')+'</tbody></table>';
+  const L=ann[ann.length-1];const M=L.rs[L.rs.length-1].m;
+  const ytd=ann.map(a=>{const rs=a.rs.filter(r=>r.m<=M);return {y:a.y,n:rs.length,net:sum(rs,'net'),s:Object.fromEntries(['start','resume','stop','susp','abolish'].map(k=>[k,sum(rs,k)]))}});
+  const dd=(i,f)=>{if(i===0)return '';const a=f(ytd[i]),b=f(ytd[i-1]);return `<br><span class="note">${sgn(a-b)}${b?'（'+pct((a-b)/b,0)+'）':''}</span>`};
+  const tY=`<table><thead><tr><th>年度（1–${M} 月）</th><th>月數</th><th>淨增減</th><th>啟用</th><th>復用</th><th>停用</th><th>停水處分</th><th>廢止</th></tr></thead><tbody>`+ytd.map((a,i)=>`<tr><td>${a.y} 年</td><td>${a.n}${a.n<M?' <span class="bad">缺月</span>':''}</td><td>${sgn(a.net)}${dd(i,x=>x.net)}</td>${['start','resume','stop','susp','abolish'].map(k=>`<td>${f0(a.s[k])}${dd(i,x=>x.s[k])}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+  let lead='';if(ytd.length>1){const a=ytd[ytd.length-1],b=ytd[ytd.length-2];lead=`${a.y} 年 1–${M} 月淨增 ${sgn(a.net)} 戶，${b.y} 年同期 ${sgn(b.net)} 戶；啟用 ${f0(a.s.start)} 戶（去年同期 ${f0(b.s.start)}），停用＋停處＋廢止 ${f0(a.s.stop+a.s.susp+a.s.abolish)} 戶（去年同期 ${f0(b.s.stop+b.s.susp+b.s.abolish)}）。`}
+  else lead='目前只有一個年度，累積到兩個年度以上就會顯示同期比較。';
+  $('yBody').innerHTML=`<p class="lead">${lead}</p><h3>同期比較（各年 1–${M} 月，括號為較前一年）</h3><div class="scroll">${tY}</div><h3>各年度彙總</h3><p class="note">小字為「每萬戶每月」比率，以各月上月底用戶數加總為分母，可跨年比較。月數不足 12 的年度不宜直接比較總數。</p><div class="scroll">${tA}</div>`;
+  $('ymet').value=S.ymet;$('yLeg').innerHTML=yrs.map(y=>`<span><i style="background:${colr(y)};height:3px"></i>${y} 年</span>`).join('');
+  drawYr(all,yrs,colr)}
+function drawYr(all,yrs,colr){const svg=$('chYr');const k=S.ymet;const c=chartBase(svg);c.B=30;
+  const pts=yrs.map(y=>({y,p:all.filter(r=>r.y===y&&r[k]!=null).map(r=>({m:r.m,v:r[k]}))}));const vs=pts.flatMap(o=>o.p.map(p=>p.v));
+  if(!vs.length){svg.innerHTML='';return}
+  let lo=Math.min(...vs),hi=Math.max(...vs);if(k!=='end'&&k!=='vacTot')lo=Math.min(0,lo);const pd=(hi-lo)*.08||1;const y=axisScale(lo-pd,hi+pd,c.T,c.H-c.B);const X=m=>xPos(12,m-1,c);
+  let s=nice(lo-pd,hi+pd).map(v=>`<line x1="${c.L}" x2="${c.W-c.Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${c.L-6}" y="${y(v)+4}" text-anchor="end">${f0(v)}</text>`).join('');
+  s+=[...Array(12)].map((_,i)=>`<text x="${X(i+1)}" y="${c.H-8}" text-anchor="middle">${i+1}月</text>`).join('');
+  pts.forEach(o=>{const last=o.y===yrs[yrs.length-1];s+=`<polyline fill="none" stroke="${colr(o.y)}" stroke-width="${last?3:1.8}" points="${o.p.map(p=>X(p.m)+','+y(p.v)).join(' ')}"/>`+o.p.map(p=>`<circle cx="${X(p.m)}" cy="${y(p.v)}" r="${last?4:3}" fill="${colr(o.y)}"><title>${o.y}年${p.m}月 ${f0(p.v)}</title></circle>`).join('')});
+  svg.innerHTML=s}
+
+function render(){
+  const units=[...new Set(D.rows.map(r=>r.unit).concat(D.halves.map(x=>x.unit)))];if(!units.includes(S.unit))S.unit=units[0]||'';
+  $('unit').innerHTML=units.length?units.map(u=>`<option ${u===S.unit?'selected':''}>${esc(u)}</option>`).join(''):'<option>（尚無資料）</option>';
+  const ks=[...new Set(D.rows.filter(r=>r.unit===S.unit).map(r=>r.key))].sort((a,b)=>a-b);
+  if(ks.length){if(S.from&&!ks.includes(S.from))S.from=0;if(S.to&&!ks.includes(S.to))S.to=0}
+  $('from').innerHTML=ks.map(k=>`<option value="${k}" ${k===(S.from||ks[0])?'selected':''}>${ym(k)}</option>`).join('');
+  $('to').innerHTML=ks.map(k=>`<option value="${k}" ${k===(S.to||ks[ks.length-1])?'selected':''}>${ym(k)}</option>`).join('');
+  $('view').value=S.view;$('admin').checked=!!S.admin;document.body.classList.toggle('admin',AD());
+  renderHalf();['overview','years','bridge','control','vacancy','forecast','half','data'].forEach(id=>$(id).classList.toggle('hide',S.view!=='all'&&S.view!==id));renderYears();
+  $('src').textContent=D.mode==='static'?`靜態報表，資料截至 ${window.__UDYN_DATA__.at}`:D.mode==='db'?`共 ${D.rows.length} 筆月資料，存於本頁`:D.mode==='local'?'本機模式：資料只存在這台電腦的瀏覽器':'資料載入中…';
+  R=cur();const n=R.length;
+  if(!n){$('ovTitle').textContent='總覽';$('ovLead').innerHTML=D.mode==='wait'?'<div class="empty">資料載入中…</div>':'<div class="empty">目前沒有資料。負責人可在頁尾「資料管理」上傳月報。</div>';['kpis','br','base','tData','tPools'].forEach(i=>$(i).innerHTML='');$('season').textContent='';drawUsers();drawCtl();drawVac();drawFc();return}
+  const f=R[0],l=R[n-1];const tot=l.end-f.prev;const ev=R.filter(r=>r.event);
+  const evNet=ev.reduce((a,r)=>a+r.net,0);
+  $('ovTitle').textContent=`${S.unit}：${ym(f.key)}–${ym(l.key)} 用戶${tot>=0?'增加':'減少'} ${f0(Math.abs(tot))} 戶（${pct(tot/f.prev)}）`;
+  const bad=R.filter(r=>!r.balanced).length,chainBad=R.filter(r=>r.chain===false).length,gaps=R.filter(r=>r.gap).length;
+  $('ovLead').innerHTML=`共 ${n} 個月`+(AD()?'。'+(bad?`<span class="bad">${bad} 個月帳目不平衡</span>，`:'各月帳目皆平衡，')+(chainBad?`<span class="bad">${chainBad} 個月與前月不銜接</span>`:'月份間銜接正常')+(gaps?`；<span class="bad">中間缺 ${gaps} 段月份</span>`:''):'')+(ev.length?`。已標 ${ev.length} 個事件月，合計淨增 ${sgn(evNet)} 戶，占總淨增 ${tot?pct(evNet/tot,0):'—'}。`:'。');
+  const g=R.reduce((a,r)=>{const x=gross(r);a.add+=x.add;a.loss+=x.loss;return a},{add:0,loss:0});
+  const K=[[f0(l.end),'期末用戶數',`${sgn(l.net)} 較上月`],[sgn(tot),'期間淨增減',`${pct(tot/f.prev)}`],[pct(l.vacRate),'空房率（兩月合計）',l.vacTot!=null?`${f0(l.vacTot)} 戶`:'需連續兩個月'],[g.loss?(g.add/g.loss).toFixed(1):'—','新增 ÷ 流失',`新增 ${f0(g.add)}／流失 ${f0(g.loss)}`],[f0(l.stopPool+l.suspPool),'停用＋停處池',`停用 ${f0(l.stopPool)}／停處 ${f0(l.suspPool)}`]];
+  $('kpis').innerHTML=K.map(k=>`<div class="kpi"><span>${k[1]}</span><b>${k[0]}</b><i>${k[2]}</i></div>`).join('');
+  // bridge
+  const sum=k=>R.reduce((a,r)=>a+r[k],0);
+  const B=[['期初',f.prev,'tot'],['啟用',sum('start')],['復用',sum('resume')],['移入',sum('movein')],['停用',-sum('stop')],['停水處分',-sum('susp')],['廢止',-sum('abolish')],['撥出',-sum('moveout')]];
+  const flows=B.slice(1).filter(b=>b[1]!==0);const mx=Math.max(1,...flows.map(b=>Math.abs(b[1])),Math.abs(tot));
+  $('brLead').textContent=`${ym(f.key)} 期初 ${f0(f.prev)} 戶 → ${ym(l.key)} 期末 ${f0(l.end)} 戶，淨 ${sgn(tot)}。長條長度為各項目的戶數（同一比例尺）。`;
+  $('br').innerHTML=flows.map(b=>`<div class="${b[1]<0?'neg':''}"><span>${b[0]}</span><span class="bar"><i style="left:${b[1]<0?50-Math.abs(b[1])/mx*50:50}%;width:${Math.abs(b[1])/mx*50}%"></i></span><em>${sgn(b[1])}</em></div>`).join('')+`<div class="tot"><span><b>淨增減</b></span><span class="bar"><i style="left:${tot<0?50-Math.abs(tot)/mx*50:50}%;width:${Math.abs(tot)/mx*50}%"></i></span><em><b>${sgn(tot)}</b></em></div>`;
+  const ne=R.filter(r=>!r.event);
+  $('base').innerHTML=`<table><tr><th>常態月（${ne.length} 個）</th><th>中位數</th></tr>${[['啟用','start'],['復用','resume'],['停用','stop'],['停水處分','susp'],['廢止','abolish'],['淨增減','net']].map(([lb,k])=>`<tr><td>${lb}</td><td>${f1(median(ne.map(r=>r[k])))}</td></tr>`).join('')}</table><p class="note">用中位數而非平均，避免單一大月拉高基準。</p>`;
+  // pools
+  $('tPools').innerHTML=`<thead><tr><th>月份</th><th>停用池</th><th>月復用率</th><th>推估停留(月)</th>${AD()?'<th>存量銜接差</th>':''}<th>停處池</th><th>月復用率</th><th>推估停留(月)</th>${AD()?'<th>存量銜接差</th>':''}</tr></thead><tbody>`+R.map(r=>{const d1=r.stopExp==null?null:r.stopPool-r.stopExp,d2=r.suspExp==null?null:r.suspPool-r.suspExp;return `<tr><td>${ym(r.key)}</td><td>${f0(r.stopPool)}</td><td>${pct(r.stopRes)}</td><td>${f1(r.stopDwell)}</td>${AD()?`<td class="${d1?'flag':''}">${d1==null?'—':sgn(d1)}</td>`:''}<td>${f0(r.suspPool)}</td><td>${pct(r.suspRes)}</td><td>${f1(r.suspDwell)}</td>${AD()?`<td class="${d2?'flag':''}">${d2==null?'—':sgn(d2)}</td>`:''}</tr>`}).join('')+'</tbody>';
+  // data table
+  const DC=['prev','movein','start','resume','stop','susp','abolish','moveout','end','vacant','vacTot'];
+  $('tData').innerHTML=`<thead><tr><th>月份</th>${DC.map(k=>`<th>${LABEL[k]}</th>`).join('')}<th>淨增減</th>${AD()?'<th>勾稽</th><th>銜接</th>':''}<th>事件月</th></tr></thead><tbody>`+R.map(r=>`<tr><td>${ym(r.key)}</td>${DC.map(k=>`<td>${f0(r[k])}</td>`).join('')}<td>${sgn(r.net)}</td>${AD()?`<td class="${r.balanced?'ok':'bad'}">${r.balanced?'平衡':'差 '+sgn(r.end-r.calc)}</td><td class="${r.chain===false?'bad':'ok'}">${r.chain==null?'—':r.chain?'正常':'不符'}</td><td><input type="checkbox" data-k="${r.key}" aria-label="${ym(r.key)} 事件月" ${r.event?'checked':''}></td>`:`<td>${r.event?'是':''}</td>`}</tr>`).join('')+'</tbody>';
+  $('season').textContent=n<24?`季節性分析需要至少 24 個月（目前 ${n} 個月）；累積兩年後，同月份比較才有意義。`:'';
+  drawUsers();drawCtl();drawVac();drawFc()}
+$('tData').addEventListener('change',async e=>{const k=e.target.dataset.k;if(!k)return;if(D.mode==='static'){e.target.checked=!e.target.checked;return}try{await setEvent(k,e.target.checked)}catch(x){e.target.checked=!e.target.checked;$('copyMsg').textContent='只有擁有者與編輯者能標記事件月。'}});
+$('copy').onclick=async()=>{const DC=['prev','movein','start','resumeStop','resumeSusp','stop','stopRevoke','stopPool','susp','suspRevoke','suspPool','abolish','moveout','end','nowater','vacant','vacTot'];
+  const t=[['服務所','月份',...DC.map(k=>LABEL[k]),'淨增減',...(AD()?['勾稽']:[]),'事件月'].join(',')].concat(R.map(r=>[r.unit,ym(r.key),...DC.map(k=>r[k]),r.net,...(AD()?[r.balanced?'平衡':'不平衡']:[]),r.event?'是':''].join(','))).join('\n');
+  try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='已複製，可直接貼到 Excel。'}catch(e){$('copyMsg').textContent='瀏覽器不允許複製。'}};
+const ro=new ResizeObserver(()=>{drawUsers();drawCtl();drawVac();drawFc();renderYears()});['chUsers','chCtl','chVac','chFc','chYr'].forEach(i=>ro.observe($(i)));
+const PRISTINE=(()=>{const c=document.documentElement.cloneNode(true);c.querySelectorAll('script:not([data-own]),script[data-lib]').forEach(s=>s.remove());return c})();
+const today=()=>{const d=new Date();return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`};
+function buildExport(){const c=PRISTINE.cloneNode(true);const s=document.createElement('script');s.setAttribute('data-own','1');
+  const units=[...new Set(D.rows.map(r=>r.unit).concat(D.halves.map(x=>x.unit)))];
+  s.textContent='window.__UDYN_DATA__='+JSON.stringify({rows:D.rows,events:D.events,halves:D.halves,at:today(),unit:S.unit}).replace(/</g,'\\u003c')+';';
+  const main=c.querySelector('script[data-own]:not([src])');const all=[...c.querySelectorAll('script[data-own]:not([src])')];const core=all.find(x=>x.textContent.includes('/*CORE*/'));
+  core.parentNode.insertBefore(s,core);c.querySelector('title').textContent='用戶動態主管報表（'+today()+'）';
+  return '<!DOCTYPE html>\n'+c.outerHTML}
+let DLP=null;const getDL=()=>DLP||(DLP=(async()=>{try{return await window.claude?.use?.('downloads')}catch(e){return null}})());
+const EXCODE={declined:'您取消了下載。',rate_limited:'已有一個下載確認視窗開著，請先處理它再試。',host_unavailable:'這個 App 無法存檔，請改用電腦瀏覽器開啟本頁。',unavailable:'這個畫面不支援下載。',rejected_extension:'檔案格式被拒絕。',too_large:'檔案太大。'};
+$('export').onclick=async()=>{const html=buildExport();const fn=`主管版_${today().replace(/\//g,'')}.html`;
+  if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();$('exMsg').textContent='已下載 '+fn+'，可直接寄給主管。';return}
+  $('exMsg').textContent='準備下載中…';const dl=await getDL();
+  if(!dl){$('exMsg').innerHTML='這個畫面不支援直接下載（常見於在對話視窗旁的預覽中開啟）。請在電腦瀏覽器直接開啟本頁網址再按一次，或請 Claude 代為匯出檔案；也可改用下方「複製 HTML 原始碼」。';$('exportCopy').classList.remove('hide');return}
+  try{await dl.save({filename:fn,data:html});$('exMsg').textContent='已下載 '+fn+'，可直接寄給主管。'}catch(e){$('exMsg').textContent=(EXCODE[e&&e.code]||('下載失敗（'+(e&&e.code||e)+'）。'))+' 也可改用「複製 HTML 原始碼」。';$('exportCopy').classList.remove('hide')}};
+$('exportCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildExport());$('exMsg').textContent='已複製。貼到記事本，另存為「主管版.html」（編碼選 UTF-8）即可。'}catch(e){$('exMsg').textContent='瀏覽器不允許複製。'}};
+function goStatic(x){D.mode='static';D.rows=x.rows||[];D.events=x.events||{};D.halves=x.halves||[];if(x.unit&&!S.unit)S.unit=x.unit;$('load').classList.add('hide');
+  document.querySelector('header p').textContent=`資料更新至 ${x.at}。用上方選單切換服務所、期間與要看的分析。`;render()}
+function goLocal(){if(D.mode!=='wait')return;D.mode='local';try{const v=JSON.parse(localStorage.getItem('udyn-v1')||'null');if(v&&v.rows){D.rows=v.rows;D.events=v.events||{};D.halves=v.halves||[]}}catch(e){}
+  if(!D.rows.length)D.rows=SAMPLE.map(r=>({...r}));render()}
+async function connect(){let x=null;try{x=await window.claude?.use?.('db')}catch(e){}
+  if(!x){goLocal();return}
+  db=x;const was=D.mode;D.mode='db';if(was==='local'){D.rows=[];D.events={};D.halves=[]}
+  const tm=setTimeout(()=>{if(!D.rows.length)$('src').textContent='資料載入較慢，請稍候…'},10000);
+  db.collection('months').onSnapshot(snap=>{clearTimeout(tm);D.rows=snap.docs.map(d=>d.data());render()},err=>{clearTimeout(tm);$('src').textContent='資料讀取失敗，請重新整理頁面。'});
+  db.collection('halves').onSnapshot(snap=>{D.halves=snap.docs.map(d=>d.data());render()},()=>{});
+  db.collection('events').onSnapshot(snap=>{const ev={};snap.docs.forEach(d=>{const v=d.data();ev[did(v.unit,v.key)]=1});D.events=ev;render()},()=>{});
+  render()}
+$('ymet').innerHTML=YM.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('ymet').onchange=e=>{S.ymet=e.target.value;save();renderYears()};
+getDL();
+function start(d){try{const u=JSON.parse(localStorage.getItem('udyn-ui')||'null');if(u)S=Object.assign(S,u)}catch(e){}
+  if(d&&d.view)S=Object.assign(S,d);render();
+  if(window.__UDYN_DATA__){goStatic(window.__UDYN_DATA__);return}
+  if(!window.claude?.use)goLocal();else connect()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
